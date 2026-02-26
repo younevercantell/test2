@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draw → 3D Interpretations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&family=Outfit:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Draw something</h1>
+      <p class="subtitle">Describe what you drew (e.g. house, duck, sphere). You’ll see three 3D model views of that object—no lines or strokes.</p>
+    </header>
+
+    <section class="draw-section">
+      <div class="draw-row">
+        <div class="canvas-wrap">
+          <canvas id="drawCanvas" width="560" height="400"></canvas>
+          <div class="canvas-overlay">Draw here with your mouse or touch</div>
+        </div>
+        <div class="draw-details">
+          <label for="drawingDetails">Details of your drawing <span class="label-hint">(optional – improves interpretation)</span></label>
+          <textarea id="drawingDetails" rows="6" placeholder="e.g. car, cat, dog, house, sphere, tree, mountain, duck, helmet, camera, face…"></textarea>
+          <p class="details-note">You get three different camera angles of one 3D model that matches your description.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="btnClear" class="btn btn-ghost">Clear</button>
+        <button type="button" id="btnInterpret" class="btn btn-primary">Interpret drawing + description</button>
+      </div>
+    </section>
+
+    <section class="scenes-section" id="scenesSection" aria-hidden="true">
+      <h2>Three different 3D models</h2>
+      <p class="scenes-caption" id="scenesCaption"></p>
+      <div class="scenes-grid" id="scenesGrid">
+        <div class="scene-card">
+          <div class="scene-view" id="scene1Container"></div>
+          <h3>Model 1</h3>
+          <p>First variant.</p>
+        </div>
+        <div class="scene-card">
+          <div class="scene-view" id="scene2Container"></div>
+          <h3>Model 2</h3>
+          <p>Second variant.</p>
+        </div>
+        <div class="scene-card">
+          <div class="scene-view" id="scene3Container"></div>
+          <h3>Model 3</h3>
+          <p>Third variant.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="draw.js"></script>
+  <script src="models3d.js?v=6"></script>
+  <script src="scenes3d.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>
